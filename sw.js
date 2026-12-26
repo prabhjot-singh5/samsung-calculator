@@ -1,5 +1,5 @@
-const CACHE = 'calculator-pwa-v1';
-const APP_FILES = ['./', './index.html', './styles.css', './theme.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'calculator-pwa-v2';
+const APP_FILES = ['./', './index.html', './styles.css', './theme.css', './samsung-ui.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });

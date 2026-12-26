@@ -96,7 +96,7 @@
     operandCountEl.textContent = operandCount ? String(operandCount) : '';
     operandCountEl.setAttribute('aria-label', `${operandCount} ${operandCount === 1 ? 'number' : 'numbers'} in expression`);
     appEl.classList.remove('error');
-    if (!expression) { resultEl.textContent = '0'; return; }
+    if (!expression) { resultEl.textContent = ''; return; }
     try {
       const value = calculate(expression);
       resultEl.textContent = formatNumber(value);
@@ -154,6 +154,11 @@
     else expression = `-(${expression})`;
     justEvaluated = false; refresh();
   }
+  function parentheses() {
+    const opens = (expression.match(/\(/g) || []).length;
+    const closes = (expression.match(/\)/g) || []).length;
+    append(opens > closes && endsInValue() ? ')' : '(');
+  }
   function equals() {
     if (!expression) return;
     try {
@@ -170,6 +175,7 @@
     else if (action === 'equals') equals();
     else if (action === 'percent') percent();
     else if (action === 'sign') sign();
+    else if (action === 'parentheses') parentheses();
     else if (action === 'function') applyFunction(value);
     else if (action === 'constant') {
       const constant = value === 'π' ? 'pi' : 'e';
@@ -180,6 +186,7 @@
   });
   document.querySelector('#scientific-toggle').addEventListener('click', () => {
     const row = document.querySelector('#scientific-row'); row.hidden = !row.hidden;
+    document.body.classList.toggle('scientific-open', !row.hidden);
     document.querySelector('#scientific-toggle').setAttribute('aria-pressed', String(!row.hidden));
   });
   const panel = document.querySelector('#history-panel');
@@ -209,7 +216,7 @@
     document.querySelector('#theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
     document.querySelector('#theme-toggle').setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
     document.querySelector('#theme-toggle').setAttribute('aria-pressed', String(dark));
-    document.querySelector('#theme-color').setAttribute('content', dark ? '#191b20' : '#f5f6f8');
+    document.querySelector('#theme-color').setAttribute('content', dark ? '#17181d' : '#f7f6fb');
     if (persist) { try { localStorage.setItem(themeKey, dark ? 'dark' : 'light'); } catch { /* Storage can be unavailable in private browsing. */ } }
   }
   document.querySelector('#theme-toggle').addEventListener('click', () => setTheme(document.body.dataset.theme !== 'dark'));
