@@ -18,3 +18,4 @@ Open the site in Safari, tap **Share**, then choose **Add to Home Screen**. Open
 - Local calculation history
 - Offline app shell through a service worker
 - Home screen app metadata and icons
+"# samsung-calculator" 
