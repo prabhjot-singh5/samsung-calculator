@@ -4,6 +4,7 @@
   const operandCountEl = document.querySelector('#operand-count');
   const appEl = document.querySelector('.app');
   const historyKey = 'simple-calculator-history-v1';
+  const themeKey = 'simple-calculator-theme-v1';
   let expression = '';
   let justEvaluated = false;
   let degrees = true;
@@ -100,7 +101,7 @@
       const value = calculate(expression);
       resultEl.textContent = formatNumber(value);
     } catch (error) {
-      resultEl.textContent = '—';
+      resultEl.textContent = '';
       if (error.message.includes('divide by zero') || error.message.includes('outside')) appEl.classList.add('error');
     }
   }
@@ -202,6 +203,19 @@
   }
   function escapeHTML(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   document.querySelector('#angle-toggle').addEventListener('click', event => { degrees = !degrees; event.currentTarget.textContent = degrees ? 'DEG' : 'RAD'; refresh(); });
+  function setTheme(dark, persist = true) {
+    document.body.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('#theme-icon').textContent = dark ? '☀' : '☾';
+    document.querySelector('#theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+    document.querySelector('#theme-toggle').setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+    document.querySelector('#theme-toggle').setAttribute('aria-pressed', String(dark));
+    document.querySelector('#theme-color').setAttribute('content', dark ? '#191b20' : '#f5f6f8');
+    if (persist) { try { localStorage.setItem(themeKey, dark ? 'dark' : 'light'); } catch { /* Storage can be unavailable in private browsing. */ } }
+  }
+  document.querySelector('#theme-toggle').addEventListener('click', () => setTheme(document.body.dataset.theme !== 'dark'));
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem(themeKey) || 'light'; } catch { /* Use the light theme when storage is unavailable. */ }
+  setTheme(savedTheme === 'dark', false);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') { setHistoryOpen(false); return; }
     if (document.body.classList.contains('history-open')) return;

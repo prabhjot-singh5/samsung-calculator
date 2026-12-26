@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-  <meta name="theme-color" content="#f5f6f8">
+  <meta id="theme-color" name="theme-color" content="#f5f6f8">
   <meta name="description" content="A clean, quick calculator that works offline.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
   <title>Calculator</title>
 </head>
 <body>
@@ -52,7 +53,7 @@
       <button class="key number" data-value="1">1</button><button class="key number" data-value="2">2</button><button class="key number" data-value="3">3</button><button class="key operator" data-value="+">+</button>
       <button class="key utility" data-action="sign">+/−</button><button class="key number" data-value="0">0</button><button class="key number" data-value=".">.</button><button class="key equals" data-action="equals" aria-label="Equals">=</button>
     </section>
-    <footer class="bottom"><button id="angle-toggle" class="angle-toggle" aria-label="Toggle angle units">DEG</button></footer>
+    <footer class="bottom"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button><button id="angle-toggle" class="angle-toggle" aria-label="Toggle angle units">DEG</button></footer>
   </main>
 
   <div class="scrim" id="scrim"></div>
