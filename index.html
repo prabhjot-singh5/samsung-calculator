@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="A clean, quick calculator that works offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Calculator">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Calculator</title>
+</head>
+<body>
+  <main class="app" aria-label="Calculator">
+    <header class="topbar">
+      <button class="icon-button" id="scientific-toggle" aria-label="Toggle scientific functions" title="Scientific functions"><span class="scientific-mark">ƒx</span></button>
+      <div class="brand">Calculator</div>
+      <button class="icon-button" id="history-toggle" aria-label="Show calculation history" title="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.7 1.7M20 12a8 8 0 1 1-2.35-5.65L20 8m0-4v4h-4"/></svg><span class="history-dot" id="history-dot"></span></button>
+    </header>
+
+    <section class="display" aria-live="polite" aria-atomic="true">
+      <div class="expression-line"><span class="operand-count" id="operand-count" aria-label="Numbers in expression"></span><div class="expression" id="expression"></div></div>
+      <div class="result" id="result">0</div>
+    </section>
+
+    <section class="keys" id="keys" aria-label="Calculator keypad">
+      <div class="scientific-row" id="scientific-row" hidden>
+        <button class="key science" data-action="function" data-value="sin">sin</button>
+        <button class="key science" data-action="function" data-value="cos">cos</button>
+        <button class="key science" data-action="function" data-value="tan">tan</button>
+        <button class="key science" data-action="function" data-value="log">log</button>
+        <button class="key science" data-action="function" data-value="ln">ln</button>
+        <button class="key science" data-action="function" data-value="sqrt">√</button>
+        <button class="key science" data-action="function" data-value="square">x²</button>
+        <button class="key science" data-action="function" data-value="reciprocal">1/x</button>
+        <button class="key science" data-action="constant" data-value="π">π</button>
+        <button class="key science" data-action="constant" data-value="e">e</button>
+        <button class="key science" data-value="(">(</button>
+        <button class="key science" data-value=")">)</button>
+        <button class="key science" data-value="^">xʸ</button>
+      </div>
+      <button class="key utility" data-action="clear">AC</button>
+      <button class="key utility" data-action="delete" aria-label="Delete last character"><svg class="backspace" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h11v16H9l-6-8 6-8Zm2 5 6 6m0-6-6 6"/></svg></button>
+      <button class="key utility" data-action="percent">%</button>
+      <button class="key operator" data-value="÷">÷</button>
+      <button class="key number" data-value="7">7</button><button class="key number" data-value="8">8</button><button class="key number" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+      <button class="key number" data-value="4">4</button><button class="key number" data-value="5">5</button><button class="key number" data-value="6">6</button><button class="key operator" data-value="−">−</button>
+      <button class="key number" data-value="1">1</button><button class="key number" data-value="2">2</button><button class="key number" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+      <button class="key utility" data-action="sign">+/−</button><button class="key number" data-value="0">0</button><button class="key number" data-value=".">.</button><button class="key equals" data-action="equals" aria-label="Equals">=</button>
+    </section>
+    <footer class="bottom"><button id="angle-toggle" class="angle-toggle" aria-label="Toggle angle units">DEG</button></footer>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="history-panel" id="history-panel" aria-label="Calculation history" aria-hidden="true">
+    <div class="panel-header"><div><span class="eyebrow">YOUR WORK</span><h2>History</h2></div><button class="icon-button close-panel" id="history-close" aria-label="Close history">×</button></div>
+    <div class="history-list" id="history-list"><div class="empty-history">Your calculations will appear here.</div></div>
+    <button class="clear-history" id="clear-history">Clear history</button>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
